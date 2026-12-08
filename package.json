@@ -1,0 +1,13 @@
+{
+  "name": "message-in-a-bottle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A daily puzzle on a generated map: three bottles, three torn fragments, one treasure.",
+  "scripts": {
+    "build": "python3 tools/sprites.py && node tools/build-data.mjs",
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8765",
+    "shots": "node tools/shots.mjs"
+  }
+}

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Scene preview</title>
+<style>body{margin:0;background:#111}canvas{display:block;width:1280px;height:720px;image-rendering:pixelated}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+import { makeDay } from '../src/day.js';
+import { SCENES } from '../src/scenes.js';
+const q = new URLSearchParams(location.search);
+const day = makeDay(q.get('day') || '2026-12-08');
+const s = SCENES[q.get('scene') || 'title'];
+const ctx = s.prepare(day, { from: Number(q.get('from') || 0) });
+const g = document.getElementById('c').getContext('2d');
+g.imageSmoothingEnabled = false;
+s.draw(g, ctx, Number(q.get('t') || 0), {});
+window.__done = true;
+</script></body></html>

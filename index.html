@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message in a Bottle</title>
+<meta name="claude:search" content="A daily pixel-art puzzle game. Each day a new generated map and three bottles wash up; each holds a torn piece of a letter with a country name half missing, and you click the matching country on the map against the clock. Solve all three and the explorer sails to the treasure country for a photo reel. Pirate explorer meets cozy yacht style, 16-bit sprites, teal sea and cream sails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud" hidden>
+    <div id="hud-left"></div>
+    <div id="hud-mid" aria-live="off"></div>
+    <div id="hud-right"></div>
+  </header>
+  <div id="wrap">
+    <canvas id="screen" width="1280" height="720" tabindex="0" aria-label="Game screen"></canvas>
+    <div id="overlay" hidden></div>
+    <p id="loading">Charting today's map…</p>
+  </div>
+  <section id="reader" hidden aria-label="Message fragment"></section>
+  <p id="status" class="sr" aria-live="polite"></p>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
