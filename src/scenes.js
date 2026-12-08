@@ -2,7 +2,7 @@
 // prepare(day, opts) -> ctx and draw(g, ctx, t, opts). Drawing depends only
 // on the day and the time, so the same day always looks the same, and the
 // viewer can show any moment.
-import { W, H, PAL, SPRITES, drawSprite, spriteBox, bands, rect, ease, clamp01, makeCanvas } from './gfx.js';
+import { W, H, PAL, SPRITES, drawSprite, spriteBox, bands, rect, ease, clamp01, makeCanvas, VIEW } from './gfx.js';
 import { dressScene } from './dress.js';
 import { stream, hashString, Rng } from './rng.js';
 import { TAG_BIOMES, entryFor } from './lore.js';
@@ -92,6 +92,7 @@ function drawShore(g, beach, t) {
 export function drawProps(g, props, t, { alpha = 1, layer = null } = {}) {
   for (const p of props) {
     if (layer && p.layer !== layer) continue;
+    if (VIEW.hiddenLayers.has(p.layer)) continue;
     let name = p.name, y = p.y;
     if (name === 'gull1' || name === 'gull2') name = Math.floor(t * 3 + p.phase) % 2 ? 'gull1' : 'gull2';
     if (name === 'fish1' || name === 'fish2') name = Math.floor(t * 4 + p.phase) % 2 ? 'fish1' : 'fish2';
@@ -252,6 +253,7 @@ SCENES.title = {
     const at = (d) => ((((d.x0 + (d.k * span * tt) / L) % span) + span) % span) - 80;
     const bob = (d) => (d.sky ? Math.round(Math.sin((tt / L) * Math.PI * 2 * 4 + d.phase) * 3) : Math.round(Math.sin((tt / L) * Math.PI * 2 * 4 + d.phase) * 4));
     const drawD = (d) => {
+      if (VIEW.hiddenLayers.has(d.layer)) return;
       let name = d.name;
       if (name === 'gull1') name = Math.floor(tt * 3 + d.phase) % 2 ? 'gull1' : 'gull2';
       drawSprite(g, name, at(d), d.y + bob(d), { scale: d.scale, flip: d.flip });

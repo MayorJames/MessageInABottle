@@ -36,9 +36,14 @@ export function spriteCanvas(name, flip = false) {
   return c;
 }
 
+// The viewer's scene scan sets VIEW.record to a Set to list sprites drawn;
+// VIEW.hiddenLayers hides dressing layers (far, mid, near).
+export const VIEW = { record: null, hiddenLayers: new Set() };
+
 // (x, y) is the sprite's bottom centre unless anchor says otherwise.
 export function drawSprite(g, name, x, y, { scale = 4, flip = false, anchor = 'bottom', alpha = 1, clipTop = 0 } = {}) {
   const s = SPRITES[name];
+  if (VIEW.record) VIEW.record.add(name);
   const c = spriteCanvas(name, flip);
   const w = s.w * scale, h = s.h * scale;
   let dx = Math.round(x - w / 2), dy = Math.round(anchor === 'bottom' ? y - h : anchor === 'center' ? y - h / 2 : y);

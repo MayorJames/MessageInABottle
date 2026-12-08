@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message in a Bottle Viewer</title>
+<meta name="claude:search" content="A review viewer for the Message in a Bottle game build: a folder tree of every scene, generated map, name set, letter fragment, sprite, lore entry, music cue and section of the build brief, each with a comment thread. Pick a day to see that day's map and puzzle, toggle size-rule overlays and dressing layers, and export comments as JSON. Like an asset browser or design review board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IM+Fell+English&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand">
+      <h1>Message in a Bottle</h1>
+      <p>Build viewer · first iteration</p>
+    </div>
+    <label class="find"><span class="sr">Find</span><input id="find" type="search" placeholder="Find an item" autocomplete="off"></label>
+    <nav id="tree" aria-label="Folders"></nav>
+    <div class="tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button type="button" id="export">Export comments</button>
+      <button type="button" id="clear">Clear comments</button>
+      <p id="tool-note" class="note" aria-live="polite"></p>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <p class="loading">Generating today's map and scenes…</p>
+  </main>
+</div>
+<script type="module" src="src/viewer.js"></script>
+</body>
+</html>
